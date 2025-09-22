@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz 21 de septiembre ❤</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #000;
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 🎥 Fondo de video */
+    .video-background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,187,0,0.3) 0%, transparent 30%),
+                  radial-gradient(circle at bottom left, rgba(255,187,0,0.3) 0%, transparent 30%);
+      z-index: -1;
+    }
+
+    /* Pantalla inicio dinámica */
+    .start-screen {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg,#000 0%,#1a1a1a 50%,#000 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 1000;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .start-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .start-title {
+      color: #ffbb00; 
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.5rem,8vw,3.5rem);
+      margin-bottom: 2rem;
+      animation: glow 2s ease-in-out infinite alternate, popText 1s ease forwards;
+      opacity: 0;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 15px rgba(255,187,0,0.5); }
+      to   { text-shadow: 0 0 30px rgba(255,187,0,0.9); }
+    }
+    @keyframes popText {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .start-button {
+      background: linear-gradient(135deg,#ff5e00,#ffbb00);
+      border: none; padding: 1rem 2.5rem;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem; color: white;
+      border-radius: 50px; cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255,94,0,0.4);
+      transition: transform .3s, box-shadow .3s;
+      animation: buttonPop 1s ease forwards 0.5s;
+      opacity: 0;
+    }
+    .start-button:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(255,94,0,0.6); }
+    .start-button::before { content:"🌻 "; }
+    @keyframes buttonPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Contenido principal */
+    .main-content {
+      display: flex; flex-direction: column;
+      align-items: center; min-height: 100vh;
+      padding: 3rem 1rem;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .main-content.active { opacity: 1; }
+
+    .main-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.5rem,7vw,4rem);
+      color: #ffbb00;
+      text-shadow: 0 0 15px rgba(255,187,0,0.5);
+      margin-bottom: 2rem;
+    }
+
+    /* Ramo */
+    .ramo-container {
+      display: flex; flex-direction: column;
+      align-items: center; margin-top: 2rem;
+      opacity: 0; animation: showRamo 2s ease forwards 2s;
+      position: relative;
+    }
+    .ramo {
+      width: 350px;
+      opacity: 0;
+      transform: translateY(50px) scale(0.8);
+      animation: popUp 1.5s ease-out forwards 2.5s;
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.7));
+      position: relative;
+      z-index: 2;
+    }
+    .ramo-texto {
+      margin-top: 1rem;
+      font-size: 1.5rem;
+      color: #ffbb00;
+      font-family: 'Pacifico', cursive;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ffbb00;
+      width: 0;
+      animation: typing 4s steps(40,end) forwards 4s, blink .8s infinite step-end alternate;
+    }
+
+    @keyframes showRamo { to { opacity: 1; } }
+    @keyframes popUp { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink { from { border-color: transparent; } to { border-color: #ffbb00; } }
+
+    /* ✉️ Sobre carta */
+    .envelope-container {
+      margin-top: 4rem;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .envelope {
+      width: 300px;
+      height: 200px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s ease;
+    }
+    .flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg,#ffbb00,#ff8800);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      backface-visibility: hidden;
+      transform-origin: top;
+      z-index: 2;
+    }
+    .flap.open {
+      transform: rotateX(-180deg);
+    }
+    .letter {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      overflow-y: auto;
+      opacity: 0;
+      transition: opacity 1s ease;
+      font-size: 1rem;
+      box-shadow: 0 0 0 #ffeb3b, 0 0 0 #ffeb3b inset;
+    }
+    .letter.show {
+      opacity: 1;
+      animation: glowBorders 1s infinite alternate;
+    }
+    @keyframes glowBorders {
+      0% { box-shadow: 0 0 10px #ffeb3b, 0 0 10px #ffeb3b inset; }
+      50% { box-shadow: 0 0 25px #ffeb3b, 0 0 25px #ffeb3b inset; }
+      100% { box-shadow: 0 0 10px #ffeb3b, 0 0 10px #ffeb3b inset; }
+    }
+    .letter h2 { font-family: 'Pacifico', cursive; color: #ff8800; margin-bottom: 1rem; }
+    .letter p { text-align: justify; }
+
+    /* 🌻 Lluvia de girasoles */
+    .sunflower {
+      position: fixed;
+      top: -50px;
+      font-size: 2rem;
+      animation: fallSunflower linear forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes fallSunflower {
+      from { transform: translateY(0) rotate(0deg); opacity: 1; }
+      to   { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* 🎀 Moño amarillo sobre el sobre */
+    .bow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at 50% 50%, #ffeb3b 0%, #fbc02d 100%);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      z-index: 3;
+    }
+    .bow::before, .bow::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 50%, #ffeb3b 0%, #fbc02d 100%);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .bow::before { left: -20px; }
+    .bow::after { right: -20px; }
+  </style>
+</head>
+<body>
+
+  <!-- 🎥 Video fondo -->
+  <video autoplay muted loop class="video-background">
+    <source src="estrellas.mp4" type="video/mp4">
+    Tu navegador no soporta el video de fondo.
+  </video>
+
+  <!-- Pantalla inicio -->
+  <div class="start-screen" id="startScreen">
+    <h1 class="start-title">Un regalo para ti ❤</h1>
+    <button class="start-button" id="startBtn">Abrir</button>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="main-content" id="mainContent">
+    <h1 class="main-title">Feliz 21 de septiembre mi niña
+      Yare ❤</h1>
+
+    <!-- Ramo -->
+    <div class="ramo-container">
+      <img src="IMG_1520.PNG" alt="Ramo de girasoles" class="ramo">
+      <p class="ramo-texto">Este ramo de girasoles es para ti 🌻💛</p>
+    </div>
+
+    <!-- ✉️ Sobre con carta -->
+    <div class="envelope-container" id="envelopeContainer">
+      <div class="envelope">
+        <!-- Moño amarillo -->
+        <div class="bow"></div>
+        <div class="flap" id="flap"></div>
+        <div class="letter" id="letter">
+          <h2> 🌻</h2>
+          <p>
+            Yare, me dirijo a ti para ofrecerte mis más sinceras disculpas por cualquier inconveniente o molestia que mis acciones hayan causado. Lamento profundamente cualquier daño que haya podido ocasionarte y espero que puedas aceptar mis disculpas.
+Siento la tardanza en comunicarme. Siempre te he considerado una persona muy importante en mi vida. bueno ya no te molesto mas y espero te guste este detalle yo se que no es algo material pero lo hice con mucho cariño y amor para ti 🌻
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🎵 Música (oculta) -->
+    <audio id="bgMusic" style="display:none;">
+      <source src="Carla Morrison - Compartir [VIDEO OFICIAL] - Carla Morrison.mp3" type="audio/mpeg">
+      Tu navegador no soporta el audio.
+    </audio>
+
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const startScreen = document.getElementById("startScreen");
+    const mainContent = document.getElementById("mainContent");
+    const bgMusic = document.getElementById("bgMusic");
+
+    startBtn.addEventListener("click", () => {
+      startScreen.classList.add("hidden");
+      setTimeout(() => mainContent.classList.add("active"), 800);
+      bgMusic.play(); // ▶️ Reproduce la música al dar clic
+    });
+
+    /* 🌻 Lluvia de girasoles */
+    function createSunflower() {
+      const sunflower = document.createElement("div");
+      sunflower.classList.add("sunflower");
+      sunflower.textContent = "🌻";
+      sunflower.style.left = Math.random() * window.innerWidth + "px";
+      sunflower.style.fontSize = (Math.random() * 20 + 20) + "px";
+      sunflower.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(sunflower);
+      setTimeout(() => { sunflower.remove(); }, 6000);
+    }
+    setInterval(createSunflower, 500);
+
+    /* ✉️ Abrir carta */
+    const flap = document.getElementById("flap");
+    const letter = document.getElementById("letter");
+    const envelopeContainer = document.getElementById("envelopeContainer");
+
+    envelopeContainer.addEventListener("click", () => {
+      flap.classList.add("open");
+      setTimeout(() => { letter.classList.add("show"); }, 800);
+    });
+  </script>
+</body>
+</html>
